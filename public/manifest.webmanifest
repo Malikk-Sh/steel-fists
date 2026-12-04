@@ -1,0 +1,14 @@
+{
+  "name": "Steel Fists — Ragdoll Arena",
+  "short_name": "Steel Fists",
+  "lang": "ru",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#10181d",
+  "theme_color": "#10181d",
+  "icons": [
+    { "src": "/app-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

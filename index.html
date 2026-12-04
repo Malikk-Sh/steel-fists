@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#10181d" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/app-icon.png" />
+    <meta
+      name="description"
+      content="Steel Fists — физические дуэли механических бойцов на трёх трёхмерных аренах. Игра для сенсорного экрана, клавиатуры и мыши."
+    />
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <title>Steel Fists — Ragdoll Arena</title>
+  </head>
+  <body>
+    <main id="game">
+      <header class="topbar">
+        <div class="wordmark" aria-label="Steel Fists, Ragdoll Arena">
+          <img src="/mark.svg" alt="" class="brand-mark" />
+          <div><strong>STEEL FISTS</strong><small>RAGDOLL ARENA</small></div>
+        </div>
+        <div class="top-actions">
+          <button class="help-button" id="help" title="Управление (H)">
+            <i data-icon="keyboard"></i><span>Управление</span>
+          </button>
+          <span class="divide"></span>
+          <button class="icon-button" id="sound" aria-label="Выключить звук" title="Звук (M)">
+            <i data-icon="sound"></i>
+          </button>
+          <button class="icon-button" id="settings" aria-label="Настройки" title="Настройки">
+            <i data-icon="settings"></i>
+          </button>
+        </div>
+      </header>
+      <section id="stage" aria-label="Боевая арена">
+        <canvas id="arena-view" tabindex="-1" aria-label="Трёхмерная арена Steel Fists"></canvas>
+        <div class="vignette"></div>
+        <button class="icon-button" id="immersive-tools" aria-label="Настройки экрана" hidden>
+          <i data-icon="settings"></i>
+        </button>
+        <div class="hud">
+          <div class="unit player">
+            <div class="portrait" id="player-portrait"></div>
+            <div class="unit-info">
+              <div class="unit-label"><span class="status-lamp"></span>ИГРОК <b>01</b></div>
+              <div class="unit-name">VANGUARD</div>
+              <div class="vitals">
+                <div class="health"><div class="health-fill" id="player-bar"></div></div>
+                <div class="hp-value" id="player-value">100</div>
+              </div>
+            </div>
+          </div>
+          <div class="round-hud">
+            <div class="round-label" id="round-label">РАУНД 01</div>
+            <div class="timer"><i data-icon="clock"></i><span id="timer">01:30</span></div>
+          </div>
+          <div class="unit enemy">
+            <div class="portrait" id="enemy-portrait"></div>
+            <div class="unit-info">
+              <div class="unit-label">
+                <span class="status-lamp"></span><span id="bot-label">ПРОТИВНИК</span>
+              </div>
+              <div class="unit-name" id="enemy-name">RONIN</div>
+              <div class="vitals">
+                <div class="health"><div class="health-fill" id="enemy-bar"></div></div>
+                <div class="hp-value" id="enemy-value">100</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fighter-marker hero-marker" id="hero-marker" hidden><span>ВЫ</span></div>
+        <div class="fighter-marker bot-marker" id="bot-marker" hidden><span>БОТ</span></div>
+        <div class="fighter-marker bot-marker" id="bot2-marker" hidden><span>БОТ 2</span></div>
+        <div class="message" id="combat-message" aria-live="polite"></div>
+        <div class="bottom-hud">
+          <div class="pad-group movement">
+            <div class="stick" id="move-stick" aria-label="Левый джойстик, движение">
+              <span class="dir up"></span><span class="dir down"></span><span class="dir left"></span
+              ><span class="dir right"></span>
+              <span class="knob"><i data-icon="move"></i></span>
+            </div>
+            <div class="stick-label">ДВИЖЕНИЕ</div>
+          </div>
+          <div class="match-command" id="match-command">
+            <button id="start" class="action-button" disabled>
+              <i data-icon="play"></i><span>ЗАГРУЗКА</span>
+            </button>
+            <span class="enter-hint"><kbd>ENTER</kbd> начать дуэль</span>
+          </div>
+          <div class="pad-group weapon">
+            <div class="stick" id="aim-stick" aria-label="Правый джойстик, клинок и захват">
+              <span class="dir up"></span><span class="dir down"></span><span class="dir left"></span
+              ><span class="dir right"></span>
+              <span class="knob"><i data-icon="blade"></i></span>
+            </div>
+            <div class="stick-label">КЛИНОК / ЗАХВАТ</div>
+          </div>
+        </div>
+        <div id="render-error" hidden role="alert">
+          <strong>Арена не загрузилась</strong>
+          <p id="render-error-text"></p>
+          <button class="action-button" onclick="location.reload()">Повторить</button>
+        </div>
+      </section>
+      <footer class="game-footer">
+        <button id="map" class="location-button" title="Выбрать арену">
+          <span class="map-icon"><i data-icon="mountain" id="current-map-icon"></i></span>
+          <span class="location-text"
+            ><small id="map-number">АРЕНА 01 / 03</small
+            ><strong id="map-name">Форпост Иней</strong></span
+          >
+          <i data-icon="chevron" class="map-chevron"></i>
+        </button>
+        <div class="footer-right">
+          <span class="mode-info"
+            ><i data-icon="blades"></i><span id="mode-info">Дуэль 1 на 1</span></span
+          >
+          <span class="divide"></span>
+          <button class="pause-button" id="pause" title="Пауза (Esc)">
+            <i data-icon="pause"></i><span>Пауза</span><kbd>ESC</kbd>
+          </button>
+        </div>
+      </footer>
+    </main>
+    <dialog id="panel" aria-labelledby="panel-title">
+      <div class="panel-shell">
+        <div class="panel-top">
+          <div class="panel-symbol" id="panel-symbol"></div>
+          <button class="icon-button" id="panel-close" aria-label="Закрыть">
+            <i data-icon="close"></i>
+          </button>
+        </div>
+        <h1 id="panel-title"></h1>
+        <div id="panel-body"></div>
+      </div>
+    </dialog>
+    <noscript>Для игры включите JavaScript в браузере.</noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
